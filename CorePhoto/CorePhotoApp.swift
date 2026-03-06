@@ -1,17 +1,20 @@
-//
-//  CorePhotoApp.swift
-//  CorePhoto
-//
-//  Created by Aleksei Chernyi on 05.03.2026.
-//
-
 import SwiftUI
 
 @main
 struct CorePhotoApp: App {
+    @State private var libraryService = PhotoLibraryService()
+    @State private var viewModel: MainViewModel
+
+    init() {
+        let library = PhotoLibraryService()
+        let classifier = try? PhotoClassifierService()
+        _libraryService = State(initialValue: library)
+        _viewModel = State(initialValue: MainViewModel(libraryService: library, classifierService: classifier))
+    }
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainView(viewModel: viewModel, libraryService: libraryService)
         }
     }
 }
